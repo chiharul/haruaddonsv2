@@ -57,7 +57,8 @@ public class ModConfig {
         public int tradeDelayMin = 5;
         public int tradeDelayMax = 50;
 
-        // keybinds
+        // keybinds (keyFormat 2 = SDL scancodes, 26.3+; older files hold GLFW codes)
+        public int keyFormat = 0;
         public int pickaxeSwapKey = -1;
         public int ghastRightClickKey = -1;
         public int autoClickerKey = -1;
@@ -101,6 +102,7 @@ public class ModConfig {
 
     public static void save() {
         ConfigData data = new ConfigData();
+        data.keyFormat = 2;
         data.pickaxeSwap = PickaxeSwap.isEnabled();
         data.ghastRightClick = GhastRightClick.isEnabled();
         data.autoClicker = AutoClicker.isEnabled();
@@ -246,15 +248,15 @@ public class ModConfig {
             KeybindManager.selectedFishMode = data.fishMode;
 
             // keybinds
-            KeybindManager.setKeyIfBound("PickaxeSwap", data.pickaxeSwapKey);
-            KeybindManager.setKeyIfBound("GhastUse", data.ghastRightClickKey);
-            KeybindManager.setKeyIfBound("AutoClicker", data.autoClickerKey);
-            KeybindManager.setKeyIfBound("AutoFish", data.autoFishKey);
-            KeybindManager.setKeyIfBound("ItemFrameClick", data.itemFrameClickerKey);
-            KeybindManager.setKeyIfBound("HideTooltip", data.hideItemTooltipKey);
-            KeybindManager.setKeyIfBound("LeverFlipper", data.leverFlipperKey);
-            KeybindManager.setKeyIfBound("ChatBypass", data.chatBypassKey);
-            KeybindManager.setKeyIfBound("SpiritBear", data.spiritBearKey);
+            KeybindManager.setKeyIfBound("PickaxeSwap", data.keyFormat >= 2 ? data.pickaxeSwapKey : hauraddon.util.Keys.fromGlfw(data.pickaxeSwapKey));
+            KeybindManager.setKeyIfBound("GhastUse", data.keyFormat >= 2 ? data.ghastRightClickKey : hauraddon.util.Keys.fromGlfw(data.ghastRightClickKey));
+            KeybindManager.setKeyIfBound("AutoClicker", data.keyFormat >= 2 ? data.autoClickerKey : hauraddon.util.Keys.fromGlfw(data.autoClickerKey));
+            KeybindManager.setKeyIfBound("AutoFish", data.keyFormat >= 2 ? data.autoFishKey : hauraddon.util.Keys.fromGlfw(data.autoFishKey));
+            KeybindManager.setKeyIfBound("ItemFrameClick", data.keyFormat >= 2 ? data.itemFrameClickerKey : hauraddon.util.Keys.fromGlfw(data.itemFrameClickerKey));
+            KeybindManager.setKeyIfBound("HideTooltip", data.keyFormat >= 2 ? data.hideItemTooltipKey : hauraddon.util.Keys.fromGlfw(data.hideItemTooltipKey));
+            KeybindManager.setKeyIfBound("LeverFlipper", data.keyFormat >= 2 ? data.leverFlipperKey : hauraddon.util.Keys.fromGlfw(data.leverFlipperKey));
+            KeybindManager.setKeyIfBound("ChatBypass", data.keyFormat >= 2 ? data.chatBypassKey : hauraddon.util.Keys.fromGlfw(data.chatBypassKey));
+            KeybindManager.setKeyIfBound("SpiritBear", data.keyFormat >= 2 ? data.spiritBearKey : hauraddon.util.Keys.fromGlfw(data.spiritBearKey));
 
             //trail
             ParticleTrail.size = data.particleSize;

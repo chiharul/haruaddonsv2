@@ -37,10 +37,10 @@ enum { OP_FILL = 1, OP_GRADV = 2, OP_TEXT = 3, OP_CLIP = 4, OP_UNCLIP = 5 };
 enum { ACT_TOGGLE = 1, ACT_BOOL = 2, ACT_ENUM = 3, ACT_INT = 4, ACT_TEXT = 5, ACT_KEY = 6, ACT_STYLE_RESET = 7 };
 enum { ST_BOOL = 1, ST_INT = 2, ST_ENUM = 3, ST_TEXT = 4, ST_HEADER = 5 };
 enum { EV_KEY = 1, EV_CHAR = 2 };
-#define K_ESC 256
-#define K_ENTER 257
-#define K_BACKSPACE 259
-#define K_KP_ENTER 335
+#define K_ESC 41        /* SDL scancodes (26.3+) */
+#define K_ENTER 40
+#define K_BACKSPACE 42
+#define K_KP_ENTER 88
 
 #define CMD_CAP (1 << 21)
 static int32_t g_cmd[CMD_CAP];

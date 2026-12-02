@@ -13,7 +13,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
-import org.lwjgl.glfw.GLFW;
 
 public class HaruaddonClient implements ClientModInitializer {
 
@@ -37,8 +36,8 @@ public class HaruaddonClient implements ClientModInitializer {
 		// 3. GUI keybind (Right Shift by default, rebindable in Controls)
 		openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 				"open_gui",
-				InputConstants.Type.KEYSYM,
-				GLFW.GLFW_KEY_RIGHT_SHIFT,
+				InputConstants.Type.KEYBOARD,
+				InputConstants.KEY_RSHIFT,
 				KeyMapping.Category.MISC
 		));
 

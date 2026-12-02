@@ -80,7 +80,7 @@ public class CoalBlockClicker {
         sendToChat("§a[CoalClicker] §fFiring left click!");
         if (client.gameMode != null) {
             client.gameMode.startDestroyBlock(WATCH_POS, Direction.UP);
-            client.player.swing(InteractionHand.MAIN_HAND);
+            client.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         }
     }
 

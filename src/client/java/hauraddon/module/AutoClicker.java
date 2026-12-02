@@ -4,7 +4,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.Random;
 
@@ -36,10 +35,7 @@ public class AutoClicker {
         if (client.gui.screen() != null) return;
 
         // Check left click held
-        boolean holdingLeftClick = GLFW.glfwGetMouseButton(
-                client.getWindow().handle(),
-                GLFW.GLFW_MOUSE_BUTTON_1
-        ) == GLFW.GLFW_PRESS;
+        boolean holdingLeftClick = hauraddon.util.Keys.leftMouseDown();
 
         if (!holdingLeftClick) return;
 
@@ -74,7 +70,7 @@ public class AutoClicker {
 
     private static void click(Minecraft client) {
         client.options.keyAttack.setDown(true);
-        client.player.swing(client.player.getUsedItemHand());
+        client.player.swing(client.player.getUsedItemHand(), net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
         client.options.keyAttack.setDown(false);
     }
 }

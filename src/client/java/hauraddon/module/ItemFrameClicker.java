@@ -129,7 +129,7 @@ public class ItemFrameClicker {
                         mc.player.isShiftKeyDown())
         );
 
-        mc.player.swing(InteractionHand.MAIN_HAND);
+        mc.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
     }
 
     private static int getIndex(BlockPos pos) {

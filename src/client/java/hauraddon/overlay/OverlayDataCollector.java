@@ -11,7 +11,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ambient.Bat;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.monster.EnderMan;
+import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -375,7 +375,7 @@ public class OverlayDataCollector {
         if (entity instanceof Bat bat) {
             return (cfg.espBats && !bat.isInvisible() && !bat.isPassenger()) ? cfg.batColor : 0;
         }
-        if (entity instanceof EnderMan enderman) {
+        if (entity instanceof Enderman enderman) {
             return (cfg.espFels && "Dinnerbone".equals(enderman.getName().getString())) ? cfg.felColor : 0;
         }
         if (entity instanceof Player player) {
@@ -399,7 +399,7 @@ public class OverlayDataCollector {
 
     private static String classifyStarMob(Entity entity) {
         if (entity instanceof Bat) return "bat";
-        if (entity instanceof EnderMan e && "Dinnerbone".equals(e.getName().getString()))
+        if (entity instanceof Enderman e && "Dinnerbone".equals(e.getName().getString()))
             return "fel";
         return "star";
     }

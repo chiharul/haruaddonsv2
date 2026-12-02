@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
-import org.lwjgl.glfw.GLFW;
 
 // Instead of fighting tick event ordering, we inject directly into
 // handleKeybinds() at HEAD via MinecraftHandleKeybindsMixin.
@@ -60,10 +59,10 @@ public class PickaxeSwap {
 
         int boundKey = hauraddon.gui.KeybindManager.getKey("PickaxeSwap");
         boolean keyDown = boundKey != -1 &&
-                GLFW.glfwGetKey(window, boundKey) == GLFW.GLFW_PRESS;
+                hauraddon.util.Keys.isDown(boundKey);
 
         boolean holdingRightClick =
-                GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_2) == GLFW.GLFW_PRESS;
+                hauraddon.util.Keys.rightMouseDown();
 
         // Left click is now fully vanilla — we only drive attack from the keybind.
         boolean shouldMine = keyDown;

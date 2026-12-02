@@ -146,7 +146,7 @@ public class Steps {
         @Override
         public StepResult tick(StepContext ctx) {
             ctx.mc.options.keyDrop.setDown(true);
-            ctx.mc.player.drop(fullStack);
+            ctx.mc.gameMode.dropItem(ctx.mc.player, fullStack);
             ctx.mc.options.keyDrop.setDown(false);
             ctx.chat("§6[Thorn] §eDropped " + (fullStack ? "stack" : "item") + ".");
             return StepResult.DONE;

@@ -9,7 +9,6 @@ import net.minecraft.client.multiplayer.chat.GuiMessage;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -36,15 +35,13 @@ public class MixinChatScreenCopy {
     private void haruaddon$onMouseClicked(MouseButtonEvent click, boolean doubled,
                                           CallbackInfoReturnable<Boolean> cir) {
         if (!ChatCopyModule.isEnabled()) return;
-        if (click.button() != 0) return;
+        if (click.button() != hauraddon.util.Keys.MOUSE_LEFT) return;
 
         Minecraft mc = Minecraft.getInstance();
         long handle = mc.getWindow().handle();
 
-        boolean shift = GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_SHIFT)    == GLFW.GLFW_PRESS
-                     || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_SHIFT)   == GLFW.GLFW_PRESS;
-        boolean ctrl  = GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_LEFT_CONTROL)  == GLFW.GLFW_PRESS
-                     || GLFW.glfwGetKey(handle, GLFW.GLFW_KEY_RIGHT_CONTROL) == GLFW.GLFW_PRESS;
+        boolean shift = hauraddon.util.Keys.shiftDown();
+        boolean ctrl  = hauraddon.util.Keys.ctrlDown();
         if (!shift && !ctrl) return;
 
         ChatComponent chat = mc.gui.hud.getChat();

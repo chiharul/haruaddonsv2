@@ -37,7 +37,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Minecraft 26.2 bundles netty 4.2.15.Final but only the core/transport/codec-http
+	// Minecraft 26.3 bundles netty 4.2.16.Final but only the core/transport/codec-http
 	// modules — it does NOT include netty-codec-socks or netty-handler-proxy, which is
 	// why Socks5ProxyHandler/Socks4ProxyHandler/HttpProxyHandler throw NoClassDefFoundError
 	// at runtime even though they compile fine against fabric-loader's dev classpath.
@@ -83,6 +83,7 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+	it.options.compilerArgs += ["-Xmaxerrs", "2000"]
 }
 
 java {

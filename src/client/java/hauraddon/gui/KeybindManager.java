@@ -3,7 +3,6 @@ package hauraddon.gui;
 import hauraddon.config.ModConfig;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
-import org.lwjgl.glfw.GLFW;
 
 import java.io.*;
 import java.nio.file.*;
@@ -11,7 +10,7 @@ import java.util.*;
 
 public class KeybindManager {
 
-    // Module name -> GLFW key code (-1 = unbound)
+    // Module name -> SDL scancode (-1 = unbound)
     private static final Map<String, Integer> keybinds = new LinkedHashMap<>();
 
     // Module name -> enabled state (persisted alongside keybinds)
@@ -75,7 +74,7 @@ public class KeybindManager {
         int key = keybinds.getOrDefault(module, -1);
         if (key == -1) { prevKeyState.put(module, false); return; }
 
-        boolean pressed    = GLFW.glfwGetKey(handle, key) == GLFW.GLFW_PRESS;
+        boolean pressed    = hauraddon.util.Keys.isDown(key);
         boolean wasPressed = prevKeyState.getOrDefault(module, false);
 
         if (pressed && !wasPressed) {
@@ -169,54 +168,20 @@ public class KeybindManager {
     // ── Key name helper ───────────────────────────────────────────────────────
 
     public static String getKeyName(int key) {
-        if (key == -1) return "NONE";
-        String raw = GLFW.glfwGetKeyName(key, 0);
-        if (raw != null) return raw.toUpperCase();
-        return switch (key) {
-            case GLFW.GLFW_KEY_LEFT_SHIFT    -> "LSHIFT";
-            case GLFW.GLFW_KEY_RIGHT_SHIFT   -> "RSHIFT";
-            case GLFW.GLFW_KEY_LEFT_CONTROL  -> "LCTRL";
-            case GLFW.GLFW_KEY_RIGHT_CONTROL -> "RCTRL";
-            case GLFW.GLFW_KEY_LEFT_ALT      -> "LALT";
-            case GLFW.GLFW_KEY_RIGHT_ALT     -> "RALT";
-            case GLFW.GLFW_KEY_SPACE         -> "SPACE";
-            case GLFW.GLFW_KEY_TAB           -> "TAB";
-            case GLFW.GLFW_KEY_CAPS_LOCK     -> "CAPS";
-            case GLFW.GLFW_KEY_BACKSPACE     -> "BACK";
-            case GLFW.GLFW_KEY_DELETE        -> "DEL";
-            case GLFW.GLFW_KEY_INSERT        -> "INS";
-            case GLFW.GLFW_KEY_HOME          -> "HOME";
-            case GLFW.GLFW_KEY_END           -> "END";
-            case GLFW.GLFW_KEY_PAGE_UP       -> "PGUP";
-            case GLFW.GLFW_KEY_PAGE_DOWN     -> "PGDN";
-            case GLFW.GLFW_KEY_UP            -> "UP";
-            case GLFW.GLFW_KEY_DOWN          -> "DOWN";
-            case GLFW.GLFW_KEY_LEFT          -> "LEFT";
-            case GLFW.GLFW_KEY_RIGHT         -> "RIGHT";
-            case GLFW.GLFW_KEY_F1            -> "F1";
-            case GLFW.GLFW_KEY_F2            -> "F2";
-            case GLFW.GLFW_KEY_F3            -> "F3";
-            case GLFW.GLFW_KEY_F4            -> "F4";
-            case GLFW.GLFW_KEY_F5            -> "F5";
-            case GLFW.GLFW_KEY_F6            -> "F6";
-            case GLFW.GLFW_KEY_F7            -> "F7";
-            case GLFW.GLFW_KEY_F8            -> "F8";
-            case GLFW.GLFW_KEY_F9            -> "F9";
-            case GLFW.GLFW_KEY_F10           -> "F10";
-            case GLFW.GLFW_KEY_F11           -> "F11";
-            case GLFW.GLFW_KEY_F12           -> "F12";
-            default -> "KEY_" + key;
-        };
+        return hauraddon.util.Keys.name(key);
     }
 
     // ── File I/O ──────────────────────────────────────────────────────────────
     // Format:
-    //   bind.PickaxeSwap=65        (GLFW key code, -1 = unbound)
+    //   format=sdl                 (absent = GLFW codes from 26.2 and older; migrated on load)
+    //   bind.PickaxeSwap=7         (SDL scancode, -1 = unbound)
     //   enabled.PickaxeSwap=true
 
     private static void save() {
         if (configPath == null) return;
         try (BufferedWriter w = Files.newBufferedWriter(configPath)) {
+            w.write("format=sdl");
+            w.newLine();
             for (Map.Entry<String, Integer> e : keybinds.entrySet()) {
                 w.write("bind." + e.getKey() + "=" + e.getValue());
                 w.newLine();
@@ -232,6 +197,8 @@ public class KeybindManager {
 
     private static void load() {
         if (!Files.exists(configPath)) return;
+        boolean sdl = false;
+        Map<String, Integer> read = new HashMap<>();
         try (BufferedReader r = Files.newBufferedReader(configPath)) {
             String line;
             while ((line = r.readLine()) != null) {
@@ -242,9 +209,12 @@ public class KeybindManager {
                 String key = parts[0].trim();
                 String val = parts[1].trim();
 
-                if (key.startsWith("bind.")) {
+                if (key.equals("format")) {
+                    sdl = val.equalsIgnoreCase("sdl");
+
+                } else if (key.startsWith("bind.")) {
                     String module = key.substring(5);
-                    try { keybinds.put(module, Integer.parseInt(val)); }
+                    try { read.put(module, Integer.parseInt(val)); }
                     catch (NumberFormatException ignored) {}
 
                 } else if (key.startsWith("enabled.")) {
@@ -253,12 +223,15 @@ public class KeybindManager {
 
                 } else {
                     // Legacy format: bare "PickaxeSwap=65" — treat as keybind
-                    try { keybinds.put(key, Integer.parseInt(val)); }
+                    try { read.put(key, Integer.parseInt(val)); }
                     catch (NumberFormatException ignored) {}
                 }
             }
         } catch (IOException e) {
             e.printStackTrace();
         }
+        for (Map.Entry<String, Integer> e : read.entrySet())
+            keybinds.put(e.getKey(), sdl ? e.getValue() : hauraddon.util.Keys.fromGlfw(e.getValue()));
+        if (!sdl && !read.isEmpty()) save();   // rewrite once in the new format
     }
 }

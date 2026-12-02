@@ -22,7 +22,6 @@ import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -2056,14 +2055,14 @@ public class ClickGui extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         if (closing) return true;
-        if (click.button() == 0) { pendL = true; downL = true; }
-        else if (click.button() == 1) pendR = true;
+        if (click.button() == hauraddon.util.Keys.MOUSE_LEFT) { pendL = true; downL = true; }
+        else if (click.button() == hauraddon.util.Keys.MOUSE_RIGHT) pendR = true;
         return true;
     }
 
     @Override
     public boolean mouseReleased(MouseButtonEvent click) {
-        if (click.button() == 0) downL = false;
+        if (click.button() == hauraddon.util.Keys.MOUSE_LEFT) downL = false;
         return true;
     }
 
@@ -2083,7 +2082,7 @@ public class ClickGui extends Screen {
         int k = input.key();
         if (nativeMode) {
             nEvents.add(new int[] { NativeGui.EV_KEY, k });
-            if (k == GLFW.GLFW_KEY_V && input.hasControlDownWithQuirk()) {
+            if (k == com.mojang.blaze3d.platform.InputConstants.KEY_V && input.hasControlDownWithQuirk()) {
                 String clip = this.minecraft.keyboardHandler.getClipboard();
                 if (clip != null)
                     clip.replace("\r", "").replace("\n", "").codePoints()
@@ -2095,7 +2094,7 @@ public class ClickGui extends Screen {
 
         // Key capture for a keybind row; Escape clears the bind.
         if (gBinding != null) {
-            gBinding.keybind = k == GLFW.GLFW_KEY_ESCAPE ? -1 : k;
+            gBinding.keybind = k == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE ? -1 : k;
             KeybindManager.setKey(gBinding.name, gBinding.keybind);
             ModConfig.save();
             gBinding = null;
@@ -2104,19 +2103,19 @@ public class ClickGui extends Screen {
 
         // String editor modal: Enter or Esc closes (the value is kept).
         if (gStrEdit != null) {
-            if (k == GLFW.GLFW_KEY_ENTER || k == GLFW.GLFW_KEY_KP_ENTER || k == GLFW.GLFW_KEY_ESCAPE) {
+            if (k == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN || k == com.mojang.blaze3d.platform.InputConstants.KEY_NUMPADENTER || k == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
                 commitEdit();
-            } else if (k == GLFW.GLFW_KEY_BACKSPACE) {
+            } else if (k == com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE) {
                 String b = gStrEdit.editBuffer;
                 if (!b.isEmpty()) gStrEdit.editBuffer = b.substring(0, b.offsetByCodePoints(b.length(), -1));
-            } else if (k == GLFW.GLFW_KEY_V && input.hasControlDownWithQuirk()) {
+            } else if (k == com.mojang.blaze3d.platform.InputConstants.KEY_V && input.hasControlDownWithQuirk()) {
                 String clip = this.minecraft.keyboardHandler.getClipboard();
                 if (clip != null) gStrEdit.editBuffer += clip.replaceAll("[\\r\\n]", "");
             }
             return true;
         }
 
-        if (k == GLFW.GLFW_KEY_ESCAPE) {
+        if (k == com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE) {
             // EscapeClearsSearch: the first Escape empties the query.
             if (!gSearch.isEmpty()) { gSearch = ""; gSearchReveal.clear(); return true; }
             onClose();
@@ -2124,8 +2123,8 @@ public class ClickGui extends Screen {
         }
 
         if (wantsSearchKeys()) {
-            if (k == GLFW.GLFW_KEY_BACKSPACE) { feedSearchChar(0x08); return true; }
-            if (k == GLFW.GLFW_KEY_V && input.hasControlDownWithQuirk()) {
+            if (k == com.mojang.blaze3d.platform.InputConstants.KEY_BACKSPACE) { feedSearchChar(0x08); return true; }
+            if (k == com.mojang.blaze3d.platform.InputConstants.KEY_V && input.hasControlDownWithQuirk()) {
                 String clip = this.minecraft.keyboardHandler.getClipboard();
                 if (clip != null) clip.codePoints().forEach(cp -> feedSearchChar(cp < 0x10000 ? cp : '?'));
                 return true;

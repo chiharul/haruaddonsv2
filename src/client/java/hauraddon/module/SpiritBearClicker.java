@@ -73,11 +73,11 @@ public class SpiritBearClicker {
                 EntityHitResult entityHit = (EntityHitResult) client.hitResult;
 
                 client.gameMode.attack(client.player, entityHit.getEntity());
-                client.player.swing(InteractionHand.MAIN_HAND);
+                client.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 
             } else {
                 client.options.keyAttack.setDown(true);
-                client.player.swing(InteractionHand.MAIN_HAND);
+                client.player.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 
                 client.execute(() ->
                         client.options.keyAttack.setDown(false)
