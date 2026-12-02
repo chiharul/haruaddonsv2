@@ -1,0 +1,19 @@
+{
+  "ig_notify": {
+    "sounds": [
+      {
+        "name": "haruaddon:ig_notify",
+        "stream": false
+      }
+    ]
+  },
+
+  "disconnect": {
+    "sounds": [
+      {
+        "name": "haruaddon:disconnect",
+        "stream": false
+      }
+    ]
+  }
+}

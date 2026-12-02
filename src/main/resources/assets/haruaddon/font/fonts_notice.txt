@@ -1,0 +1,5 @@
+Bundled ClickGUI fonts (taken from OpenSunstead's assets/font):
+  Manrope   - SIL Open Font License 1.1 (Mikhail Sharanda)
+  Geist     - SIL Open Font License 1.1 (Vercel)
+  Open Sans - SIL Open Font License 1.1 (Google / Steve Matteson)
+  Comfortaa - SIL Open Font License 1.1 (Johan Aakerlund)
