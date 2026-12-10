@@ -39,12 +39,9 @@ public class LmChatModule {
     private static final Gson   GSON    = new Gson();
 
     public static boolean handleIncomingMessage(String rawText) {
-        System.out.println("[LmChat] handleIncomingMessage called. enabled=" + enabled + " text=" + rawText);
+        if (!enabled) return false;   // module off: stay silent
 
-        if (!enabled) {
-            System.out.println("[LmChat] Module is disabled, skipping.");
-            return false;
-        }
+        System.out.println("[LmChat] handleIncomingMessage called. text=" + rawText);
 
         // --- party chat ---
         Matcher party = PARTY_PATTERN.matcher(rawText);
